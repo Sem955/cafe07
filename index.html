@@ -3,37 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pesanan Kafe</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#f7f2ec;color:#2b1d14}
-header{background:#4a2c1d;color:#fff;padding:16px;position:sticky;top:0;z-index:1}
-header h1{margin:0;font-size:1.25rem}
-main,#login{max-width:720px;margin:0 auto;padding:16px 16px 40px}
-.demo{background:#fff0b3;color:#5a4300;padding:6px 16px;font-size:.85rem}
-.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.row img{width:56px;height:56px;object-fit:cover;border-radius:8px}
-.grow{flex:1;min-width:0}
-button{border:0;border-radius:8px;padding:9px 14px;background:#8a5233;color:#fff;font:inherit;cursor:pointer}
-button.alt{background:#e8ddd3;color:#2b1d14}
-button:disabled{opacity:.5;cursor:default}
-input,select,textarea{width:100%;padding:10px;border:1px solid #cbb8a8;border-radius:8px;font:inherit;margin-bottom:8px;background:#fff;color:inherit}
-.tag{font-size:.8rem;padding:3px 8px;border-radius:99px;background:#eee}
-.baru{background:#ffe08a}.diproses{background:#bfdbfe}.selesai{background:#bbf7d0}.batal{background:#fecaca}
-[hidden]{display:none!important}
-.banner{background:linear-gradient(135deg,#8a5233,#d9822b);color:#fff;border-radius:12px;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:10px}
-.produk{background:#fff;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;box-shadow:0 1px 3px #0001}
-.dipilih{border-color:#d9822b}.habis{opacity:.5;cursor:default}
-.foto{width:100%;aspect-ratio:4/3;object-fit:cover;display:grid;place-items:center;font-size:3rem;background:#efe4d8}
-.info{padding:8px;display:flex;flex-direction:column;gap:6px}
-.bar{position:sticky;bottom:10px;display:block;width:calc(100% - 20px);max-width:700px;margin:0 auto 10px;padding:14px;font-weight:700}
-</style>
-</head>
-<body>
-<template id="t-pesan">
-<header><h1 id="judul"></h1></header>
+< judul > Pesanan Kafe </ judul >
+< gaya >
+*{box-sizing:border-box}{box-sizing:border-box}
+badan{margin:0;font-family:system-ui,sans-serif;background:#f7f2ec;color:#2b1d14}{margin:0;font-family:system-ui,sans-serif;background:#f7f2ec;color:#2b1d14}
+header{background:#4a2c1d;color:#fff;padding:16px;position:sticky;top:0;z-index:1}{background:#4a2c1d;color:#fff;padding:16px;position:sticky;top:0;z-index:1}
+header h1{margin:0;font-size:1.25rem} h1{margin:0;font-size:1.25rem}
+main,#login{max-width:720px;margin:0 auto;padding:16px 16px 40px},#login{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.demo{background:#fff0b3;color:#5a4300;padding:6px 16px;font-size:.85rem}demo{background:#fff0b3;color:#5a4300;padding:6px 16px;font-size:.85rem}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0001}card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row img{width:56px;height:56px;object-fit:cover;border-radius:8px}row img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.grow{flex:1;min-width:0}grow{flex:1;min-width:0}
+tombol{border:0;radius-border:8px;padding:9px 14px;background:#8a5233;color:#fff;font:inherit;cursor:pointer}{border:0;border-radius:8px;padding:9px 14px;background:#8a5233;color:#fff;font:inherit;cursor:pointer}
+tombol.alt{latar belakang:#e8ddd3;warna:#2b1d14}.alt{background:#e8ddd3;color:#2b1d14}
+tombol:dinonaktifkan{opasitas:.5;kursor:default}:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbb8a8;border-radius:8px;font:inherit;margin-bottom:8px;background:#fff;color:inherit},select,textarea{width:100%;padding:10px;border:1px solid #cbb8a8;border-radius:8px;font:inherit;margin-bottom:8px;background:#fff;color:inherit}
+.tag{font-size:.8rem;padding:3px 8px;border-radius:99px;background:#eee}tag{font-size:.8rem;padding:3px 8px;border-radius:99px;background:#eee}
+.baru{background:#ffe08a}.diproses{background:#bfdbfe}.selesai{background:#bbf7d0}.batal{background:#fecaca}baru{background:#ffe08a}.diproses{background:#bfdbfe}.selesai{background:#bbf7d0}.batal{background:#fecaca}
+[tersembunyi]{tampilkan:tidak ada!penting}hidden]{display:none!important}
+.banner{background:linear-gradient(135deg,#8a5233,#d9822b);color:#fff;border-radius:12px;padding:20px}banner{background:linear-gradient(135deg,#8a5233,#d9822b);color:#fff;border-radius:12px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:10px}grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.produk{background:#fff;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;box-shadow:0 1px 3px #0001}produk{background:#fff;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;box-shadow:0 1px 3px #0001}
+.dipilih{border-color:#d9822b}.habis{opacity:.5;cursor:default}dipilih{border-color:#d9822b}.habis{opacity:.5;cursor:default}
+.foto{width:100%;aspect-ratio:4/3;object-fit:cover;display:grid;place-items:center;font-size:3rem;background:#efe4d8}foto{width:100%;aspect-ratio:4/3;object-fit:cover;display:grid;place-items:center;font-size:3rem;background:#efe4d8}
+.info{padding:8px;display:flex;flex-direction:column;gap:6px}info{padding:8px;display:flex;flex-direction:column;gap:6px}
+.bar{position:sticky;bottom:10px;display:block;width:calc(100% - 20px);max-width:700px;margin:0 auto 10px;padding:14px;font-weight:700}bar{position:sticky;bottom:10px;display:block;width:calc(100% - 20px);max-width:700px;margin:0 auto 10px;padding:14px;font-weight:700}
+</style>​​
+</head>​​
+< body >
+< template  id = "t-pesan" >
+< header > < h1  id = "judul" > </ h1 > </ header >
 <div class="demo" id="demo" hidden>Mode demo: pesanan hanya tersimpan di browser ini.</div>
 <main>
   <div id="status" class="card" hidden></div>
