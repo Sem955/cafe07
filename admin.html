@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Admin Kafe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f7f2ec;color:#2b1d14}
+header{background:#4a2c1d;color:#fff;padding:16px;position:sticky;top:0;z-index:1}
+header h1{margin:0;font-size:1.25rem}
+main,#login{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.demo{background:#fff0b3;color:#5a4300;padding:6px 16px;font-size:.85rem}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.grow{flex:1;min-width:0}
+button{border:0;border-radius:8px;padding:9px 14px;background:#8a5233;color:#fff;font:inherit;cursor:pointer}
+button.alt{background:#e8ddd3;color:#2b1d14}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbb8a8;border-radius:8px;font:inherit;margin-bottom:8px;background:#fff;color:inherit}
+.tag{font-size:.8rem;padding:3px 8px;border-radius:99px;background:#eee}
+.menunggu{background:#eee}.baru{background:#ffe08a}.diproses{background:#bfdbfe}.selesai{background:#bbf7d0}.batal{background:#fecaca}
+[hidden]{display:none!important}
+.banner{background:linear-gradient(135deg,#8a5233,#d9822b);color:#fff;border-radius:12px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.produk{background:#fff;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;box-shadow:0 1px 3px #0001}
+.dipilih{border-color:#d9822b}.habis{opacity:.5;cursor:default}
+.foto{width:100%;aspect-ratio:4/3;object-fit:cover;display:grid;place-items:center;font-size:3rem;background:#efe4d8}
+.info{padding:8px;display:flex;flex-direction:column;gap:6px}
+.bar{position:sticky;bottom:10px;display:block;width:calc(100% - 20px);max-width:700px;margin:0 auto 10px;padding:14px;font-weight:700}
+#qris{width:100%;max-width:300px;display:block;margin:auto}
+main,#login{padding-bottom:90px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px;background:#fff;box-shadow:0 -1px 4px #0002}
+nav button{flex:1;padding:10px 2px;font-size:.8rem}
+:root{--kopi:#24150f;--daun:#1f6f54;--latar:#eef1ef;--garis:#dde3e0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--latar);color:var(--kopi)}
+header{background:var(--kopi);padding:18px 20px}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:none;border:1px solid var(--garis)}
+input,select,textarea{border:1px solid var(--garis);border-radius:12px;padding:13px;margin:4px 0 12px;background:#f8faf9}
+button{background:var(--daun);border-radius:12px;padding:11px 18px;font-weight:600}
+button.alt{background:#e3e9e6;color:var(--kopi)}
+#login form{margin-top:32px}#login button{width:100%}
+#ringkas{background:var(--daun);color:#fff;border:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ringkas b{display:block;font-size:1.5rem;font-weight:800}
+#ringkas div:first-child{grid-column:1/-1}#ringkas div:first-child b{font-size:2.3rem}
+.tag{font-weight:600}
+nav{border-top:1px solid var(--garis);box-shadow:none}
+nav button{border-radius:14px}nav button.alt{background:transparent}
+:root{--daun:#07808a;--kopi:#0b2540;--latar:#f4f6f8;--peach:#ffb070;--garis:#e8ecef}
+header{background:#fff;color:var(--kopi);border-bottom:1px solid var(--garis)}
+#ringkas{background:linear-gradient(140deg,#07808a,#0b3558);border-radius:22px}
+.sumber{grid-column:1/-1;display:flex;height:10px;border-radius:9px;overflow:hidden;background:#ffffff33}
+.sumber i{background:var(--peach)}
+.grafik{display:flex;align-items:flex-end;gap:8px;height:150px}
+.grafik div{flex:1;text-align:center;font-size:.72rem;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.grafik i{display:block;background:var(--daun);border-radius:8px 8px 3px 3px;min-height:4px;margin:4px 0}
+.grafik div:last-child i{background:var(--peach)}
+.baris{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--garis);font-size:.9rem}
+.baris:last-child{border:0}
+@media(min-width:800px){
+  nav{top:0;right:auto;width:200px;flex-direction:column;justify-content:flex-start;padding:80px 12px}
+  nav button{flex:0;text-align:left;font-size:.95rem;padding:13px}
+  main,#login{margin-left:220px;max-width:900px}
+  header{padding-left:220px}
+  #tab-pesanan:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
+  .lebar{grid-column:1/-1}
+}
+main{max-width:none!important;margin:0 0 0 220px!important;padding:16px}
+#tab-pesanan:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.lebar{grid-column:span 2}
+#tab-riwayat:not([hidden]),#tab-menu:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+#tab-riwayat>h2,#tab-menu>h2{grid-column:1/-1;margin:0}
+#riwayat,#list{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+#atur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+#pesanan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body *{max-height:999999px}
+.card{min-width:0;overflow-wrap:anywhere;font-size:.95rem}
+.card p{margin:8px 0}
+#ringkas{gap:10px}
+#ringkas b{font-size:1.4rem}#ringkas div:first-child b{font-size:1.9rem}
+:root{--daun:#c026d3;--latar:#f8f8fb;--peach:#f59e0b}
+.card{border-radius:10px}h2{margin:12px 0 8px}
+#ringkas{background:none;border:0;padding:0;color:var(--kopi);grid-template-columns:repeat(3,1fr)}
+#ringkas>div,#ringkas div:first-child{grid-column:auto;background:#fff;border:1px solid var(--garis);border-radius:10px;padding:14px}
+#ringkas .sumber{display:none}
+#tab-pesanan:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"r r r l" "g g d l" "o o o t" "p p p t"}
+.a-r{grid-area:r}.a-g{grid-area:g}.a-d{grid-area:d}.a-l{grid-area:l}.a-o{grid-area:o}.a-t{grid-area:t}.a-p{grid-area:p}
+.donat{width:130px;height:130px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center}
+.donat b{background:#fff;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem}
+#pesanan{grid-template-columns:repeat(3,minmax(0,1fr))}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<template id="t-admin">
+<header><h1>Panel Admin</h1></header>
+<div id="login" hidden><form class="card"><h2>Login Staf</h2><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Masuk</button></form></div>
+<main>
+  <section id="tab-pesanan">
+  <div class="a-r"><h2>24 jam terakhir</h2><div id="ringkas" class="card">Memuat…</div></div>
+  <div class="a-g"><h2>Grafik pesanan</h2><div class="card"><div id="garis"></div></div></div>
+  <div class="a-d"><h2>Ringkasan pesanan</h2><div class="card" id="donat"></div></div>
+  <div class="a-p"><h2>Pendapatan 7 hari</h2><div class="card"><div id="grafik" class="grafik"></div></div></div>
+  <div class="a-l"><h2>Menu terlaris</h2><div id="laris" class="card"></div></div>
+  <div class="a-t"><h2>Transaksi terkini</h2><div id="transaksi" class="card"></div></div>
+  <div class="a-o">
+  <h2>Pesanan Masuk</h2>
+  <div id="pesanan">Memuat…</div></div>
+  </section>
+  <section id="tab-riwayat">
+  <h2>Riwayat Pesanan</h2>
+  <div id="riwayat"></div>
+  </section>
+  <section id="tab-atur">
+  <h2>Pengaturan</h2>
+  <form id="atur" class="card">
+    <label>Nama kafe<input name="nama" required maxlength="40" value="Kafe Kita"></label>
+    <label>Jumlah meja<input name="meja" type="number" min="1" max="100" required value="20"></label>
+    <label>Status<select name="buka"><option value="1">Buka</option><option value="0">Tutup</option></select></label>
+    <label>Pengumuman<textarea name="info" maxlength="200"></textarea></label>
+    <button>Simpan pengaturan</button>
+  </form>
+  </section>
+  <section id="tab-menu">
+  <h2>Kelola Menu</h2>
+  <form id="form" class="card">
+    <input type="hidden" name="id">
+    <input name="nama" placeholder="Nama menu" required maxlength="60">
+    <input name="harga" type="number" min="0" step="500" placeholder="Harga" required>
+    <input name="kategori" placeholder="Kategori (Minuman, Makanan…)" required maxlength="30">
+    <label>Foto menu<input name="file" type="file" accept="image/*"></label>
+    <input type="hidden" name="foto">
+    <button>Simpan</button> <button type="reset" class="alt">Batal</button>
+  </form>
+  <button type="button" id="contoh" class="alt" hidden>Isi menu awal (Rp20.000)</button>
+  <div id="list"></div>
+  </section>
+</main>
+<nav><button type="button" data-tab="pesanan">🏠 Beranda</button><button type="button" data-tab="riwayat" class="alt">🕘 Riwayat</button><button type="button" data-tab="menu" class="alt">🍽️ Menu</button><button type="button" data-tab="atur" class="alt">⚙️ Atur</button></nav>
+</template>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script type="module">
+// ===== UBAH BAGIAN INI =====
+// Isi dari Firebase Console > Project settings > Your apps (Web).
+// Selama apiKey kosong, web berjalan dalam MODE DEMO (data hanya di browser ini).
+const firebaseConfig = {
+  apiKey: "AIzaSyA9FNq3s9L4hDiVffQYa1BNejf7pJH_M-8",
+  authDomain: "cafe07-e0d23.firebaseapp.com",
+  projectId: "cafe07-e0d23",
+  appId: "1:40137061393:web:1c9c816d5e8cc4d38e2db0"
+};
+const NAMA_KAFE = "Kafe Kita";
+const JUMLAH_MEJA = 20;
+// isi QRIS statis DANA Bisnis milik kafe
+const QRIS_STATIS = "00020101021126570011ID.DANA.WWW011893600915397815752602099781575260303UMI51440014ID.CO.QRIS.WWW0215ID10254429032210303UMI5204472253033605802ID5906CRYPTO6015Kabupaten Tange61051566763049AC2";
+// ===========================
+
+
+
+const DEMO = !firebaseConfig.apiKey;
+// ubah QRIS statis menjadi QRIS bernominal (tag 54 + CRC16 baru)
+function qrisNominal(nominal) {
+  const n = String(nominal);
+  const isi = QRIS_STATIS.slice(0, -8).replace("010211", "010212")
+    .replace("5802ID", "54" + String(n.length).padStart(2, "0") + n + "5802ID") + "6304";
+  let crc = 0xFFFF;
+  for (const c of isi) {
+    crc ^= c.charCodeAt(0) << 8;
+    for (let i = 0; i < 8; i++) crc = (crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xFFFF;
+  }
+  return isi + crc.toString(16).toUpperCase().padStart(4, "0");
+}
+
+const STATUS = ["menunggu", "baru", "diproses", "selesai", "batal"];
+const rupiah = n => "Rp" + Number(n).toLocaleString("id-ID");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// gambar sementara; ganti dengan foto asli lewat halaman #admin
+const gambar = (emoji, warna) => "data:image/svg+xml," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="${warna}"/><text x="80" y="82" font-size="64" text-anchor="middle">${emoji}</text></svg>`);
+const CONTOH = [
+  ["es", "Es Teh", "Minuman", "🧋", "#d6ecf5"],
+  ["jus", "Es Jeruk", "Minuman", "🍹", "#ffe3bd"],
+  ["kopi", "Kopi", "Minuman", "☕", "#e8d5c4"],
+  ["ciken", "Chicken", "Makanan", "🍗", "#ffe9b8"],
+  ["ayam", "Ayam Bakar", "Makanan", "🍖", "#f8cfc0"],
+  ["nasgor", "Nasi Goreng", "Makanan", "🍛", "#fde2a7"],
+  ["mie", "Mie Goreng", "Makanan", "🍜", "#f9dcc4"],
+  ["ringan", "Makanan Ringan", "Camilan", "🍟", "#fff0b3"]
+].map(([id, name, category, emoji, warna]) => ({ id, name, price: 20000, category, image: gambar(emoji, warna), available: true }));
+
+let api;
+
+if (DEMO) {
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const listeners = [];
+  const emit = () => listeners.forEach(f => f());
+  const write = (k, v) => { localStorage.setItem(k, JSON.stringify(v)); emit(); };
+  addEventListener("storage", emit);
+  const watch = fn => { listeners.push(fn); fn(); };
+  const menu = () => read("kafe_menu", CONTOH);
+  const orders = () => read("kafe_orders", []);
+  api = {
+    watchMenu: cb => watch(() => cb(menu())),
+    saveMenu: async item => {
+      const id = item.id || "m" + Date.now();
+      write("kafe_menu", [...menu().filter(m => m.id !== id), { ...item, id }]);
+    },
+    deleteMenu: async id => write("kafe_menu", menu().filter(m => m.id !== id)),
+    createOrder: async o => {
+      const id = "o" + Date.now();
+      write("kafe_orders", [...orders(), { ...o, id, status: "menunggu", createdAt: Date.now() }]);
+      return id;
+    },
+    watchOrder: (id, cb) => watch(() => cb(orders().find(o => o.id === id))),
+    watchOrders: cb => watch(() => cb(orders().slice().reverse())),
+    setStatus: async (id, status) => write("kafe_orders", orders().map(o => o.id === id ? { ...o, status } : o)),
+    requireStaff: cb => cb()
+  };
+} else {
+  const base = "https://www.gstatic.com/firebasejs/10.12.0/firebase-";
+  const [{ initializeApp }, fs, au] = await Promise.all(["app", "firestore", "auth"].map(m => import(base + m + ".js")));
+  const app = initializeApp(firebaseConfig);
+  const db = fs.getFirestore(app);
+  const auth = au.getAuth(app);
+  const list = s => s.docs.map(d => ({ id: d.id, ...d.data() }));
+  const gagal = e => {
+    const el = document.getElementById("ringkas");
+    if (e.code !== "permission-denied" || !auth.currentUser || !el) return alert("Gagal memuat data: " + e.message);
+    el.innerHTML = `<div style="grid-column:1/-1;user-select:text;word-break:break-all">Akses ditolak.<br>Email: ${esc(auth.currentUser.email)}<br>Project: ${esc(firebaseConfig.projectId)}<br>UID:<br><span style="font-size:1.1rem">${esc(auth.currentUser.uid)}</span></div>`;
+  };
+  api = {
+    watchMenu: cb => fs.onSnapshot(fs.collection(db, "menu"), s => cb(list(s)), gagal),
+    saveMenu: async ({ id, ...item }) => id
+      ? fs.setDoc(fs.doc(db, "menu", id), item)
+      : fs.addDoc(fs.collection(db, "menu"), item),
+    deleteMenu: id => fs.deleteDoc(fs.doc(db, "menu", id)),
+    createOrder: async o => (await fs.addDoc(fs.collection(db, "orders"),
+      { ...o, status: "menunggu", createdAt: fs.serverTimestamp() })).id,
+    watchOrder: (id, cb) => fs.onSnapshot(fs.doc(db, "orders", id), d => cb(d.data()), gagal),
+    watchOrders: cb => fs.onSnapshot(
+      fs.query(fs.collection(db, "orders"), fs.orderBy("createdAt", "desc"), fs.limit(1000)),
+      s => cb(list(s)), gagal),
+    watchSettings: cb => fs.onSnapshot(fs.doc(db, "settings", "toko"), d => d.exists() && cb(d.data()), gagal),
+    saveSettings: d => fs.setDoc(fs.doc(db, "settings", "toko"), d),
+    setStatus: (id, status) => fs.updateDoc(fs.doc(db, "orders", id), { status }),
+    requireStaff: cb => {
+      const box = document.getElementById("login");
+      let started = false;
+      box.querySelector("form").onsubmit = async e => {
+        e.preventDefault();
+        const f = e.target;
+        try { await au.signInWithEmailAndPassword(auth, f.email.value, f.password.value); }
+        catch { alert("Email atau password salah"); }
+      };
+      au.onAuthStateChanged(auth, user => {
+        box.hidden = !!user;
+        document.querySelector('meta[name="viewport"]').content = user ? "width=1200" : "width=device-width, initial-scale=1";
+        document.querySelector("nav").hidden = !user;
+        let keluar = document.getElementById("keluar");
+        if (!keluar) {
+          keluar = Object.assign(document.createElement("button"), { id: "keluar", type: "button", textContent: "Keluar", className: "alt" });
+          keluar.style.cssText = "float:right";
+          keluar.onclick = async () => { await au.signOut(auth); location.reload(); };
+          document.querySelector("header").prepend(keluar);
+        }
+        keluar.hidden = !user;
+        document.querySelector("main").hidden = !user;
+        if (user && !started) { started = true; cb(); }
+      });
+    }
+  };
+}
+
+
+const { watchMenu, saveMenu, deleteMenu, createOrder, watchOrder, watchOrders, setStatus, requireStaff } = api;
+
+function pesananMasuk() {
+const list = document.getElementById("pesanan");
+const aksi = { menunggu: [["baru", "Sudah dibayar"], ["batal", "Batalkan"]], baru: [["diproses", "Proses"], ["batal", "Batalkan"]], diproses: [["selesai", "Selesai"], ["batal", "Batalkan"]] };
+requireStaff(() => watchOrders(orders => {
+  const waktu = o => o.createdAt?.toMillis?.() ?? o.createdAt ?? Date.now();
+  const hari = orders.filter(o => waktu(o) > Date.now() - 864e5);
+  const lunas = hari.filter(o => ["baru", "diproses", "selesai"].includes(o.status));
+  document.getElementById("ringkas").innerHTML = `<div>Penghasilan<b>${rupiah(lunas.reduce((s, o) => s + (o.bayar || o.total), 0))}</b></div><div>Pesanan masuk<b>${hari.length}</b></div><div>Sudah dibayar<b>${lunas.length}</b></div><div class="sumber"><i style="width:${hari.length ? lunas.length / hari.length * 100 : 0}%"></i></div>`;
+  const terjual = orders.filter(o => ["baru", "diproses", "selesai"].includes(o.status));
+  const tujuh = [6, 5, 4, 3, 2, 1, 0].map(n => {
+    const t = new Date(Date.now() - n * 864e5);
+    return { nama: t.toLocaleDateString("id-ID", { weekday: "short" }),
+      uang: terjual.filter(o => new Date(waktu(o)).toDateString() === t.toDateString()).reduce((s, o) => s + (o.bayar || o.total), 0) };
+  });
+  const maks = Math.max(1, ...tujuh.map(h => h.uang));
+  document.getElementById("grafik").innerHTML = tujuh.map(h => `<div>${h.uang ? Math.round(h.uang / 1000) + "rb" : "0"}<i style="height:${h.uang / maks * 100}px"></i>${h.nama}</div>`).join("");
+  const jml = [6, 5, 4, 3, 2, 1, 0].map(n => orders.filter(o => new Date(waktu(o)).toDateString() === new Date(Date.now() - n * 864e5).toDateString()).length);
+  const titik = jml.map((v, i) => `${i * 50},${110 - v / Math.max(1, ...jml) * 100}`).join(" ");
+  document.getElementById("garis").innerHTML = `<svg viewBox="-12 0 324 130" width="100%"><polygon points="0,110 ${titik} 300,110" fill="#c026d322"/><polyline points="${titik}" fill="none" stroke="#c026d3" stroke-width="3"/>${tujuh.map((h, i) => `<text x="${i * 50}" y="126" font-size="11" text-anchor="middle" fill="#64748b">${h.nama}</text>`).join("")}</svg>`;
+  const jenis = [["Selesai", "selesai", "#22c55e"], ["Diproses", "baru diproses", "#c026d3"], ["Menunggu", "menunggu", "#f59e0b"], ["Batal", "batal", "#ef4444"]]
+    .map(([n, st, w]) => [n, orders.filter(o => st.split(" ").includes(o.status)).length, w]);
+  let jalan = 0;
+  const irisan = jenis.map(([, n, w]) => `${w} ${jalan / orders.length * 100}% ${(jalan += n) / orders.length * 100}%`).join(",");
+  document.getElementById("donat").innerHTML = `<div class="donat" style="background:conic-gradient(${orders.length ? irisan : "#eee 0 100%"})"><b>${orders.length}</b></div>`
+    + jenis.map(([n, j, w]) => `<div class="baris"><span style="color:${w}">● ${n}</span><b>${j}</b></div>`).join("");
+  const porsi = {};
+  terjual.forEach(o => o.items.forEach(i => porsi[i.name] = (porsi[i.name] || 0) + i.qty));
+  document.getElementById("laris").innerHTML = Object.entries(porsi).sort((a, b) => b[1] - a[1]).slice(0, 4)
+    .map(([nama, n]) => `<div class="baris"><b>${esc(nama)}</b><span>Terjual ${n}</span></div>`).join("") || "Belum ada penjualan.";
+  document.getElementById("transaksi").innerHTML = orders.slice(0, 5)
+    .map(o => `<div class="baris"><span>Meja ${esc(o.table)} · ${esc(o.customer)}</span><b>${rupiah(o.total)}</b><span class="tag ${esc(o.status)}">${esc(o.status)}</span></div>`).join("") || "Belum ada transaksi.";
+  const kartu = o => `
+    <div class="card">
+      <div class="row"><b>Meja ${esc(o.table)} · ${esc(o.customer)}</b><span class="tag ${esc(o.status)}">${esc(o.status)}</span></div>
+      <small>${new Date(waktu(o)).toLocaleString("id-ID")}</small>
+      ${o.items.map(i => `<div>${esc(i.qty)}× ${esc(i.name)}</div>`).join("")}
+      ${o.note ? `<div><i>Catatan: ${esc(o.note)}</i></div>` : ""}
+      <p><b>${rupiah(o.total)}</b>${o.status === "menunggu" ? ` · BELUM DIBAYAR (${rupiah(o.bayar)})` : ""}</p>
+      ${(aksi[o.status] || []).map(([s, t]) => `<button class="${s === "batal" ? "alt" : ""}" data-id="${esc(o.id)}" data-s="${s}">${t}</button>`).join(" ")}
+    </div>`;
+  const urut = [...orders].sort((a, b) => (a.status === "menunggu") - (b.status === "menunggu"));
+  list.innerHTML = urut.filter(o => aksi[o.status]).map(kartu).join("") || "Tidak ada pesanan aktif.";
+  document.getElementById("riwayat").innerHTML = orders.filter(o => !aksi[o.status]).map(kartu).join("") || "Belum ada riwayat.";
+}));
+list.onclick = async e => {
+  const { id, s } = e.target.dataset;
+  if (!id || (s === "batal" && !confirm("Batalkan pesanan ini?"))) return;
+  try { await setStatus(id, s); } catch (err) { alert(err.message); }
+};
+}
+function admin() {
+pesananMasuk();
+const atur = document.getElementById("atur");
+requireStaff(() => api.watchSettings(d => {
+  atur.elements.nama.value = d.nama; atur.elements.meja.value = d.meja;
+  atur.elements.buka.value = d.buka ? "1" : "0"; atur.elements.info.value = d.info || "";
+}));
+atur.onsubmit = async e => {
+  e.preventDefault();
+  const f = atur.elements;
+  try {
+    await api.saveSettings({ nama: f.nama.value.trim(), meja: Math.round(Number(f.meja.value)), buka: f.buka.value === "1", info: f.info.value.trim() });
+    alert("Pengaturan disimpan");
+  } catch (err) { alert(err.message); }
+};
+const form = document.getElementById("form"), list = document.getElementById("list");
+let menu = [];
+form.addEventListener("reset", () => { form.elements.id.value = ""; form.elements.foto.value = ""; });
+// foto dikecilkan lalu disimpan langsung di data menu (tidak perlu Storage)
+form.elements.file.onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const tombol = form.querySelector("button");
+  tombol.disabled = true;
+  try {
+    const img = await createImageBitmap(file);
+    const k = Math.min(1, 480 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = img.width * k; c.height = img.height * k;
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    form.elements.foto.value = c.toDataURL("image/jpeg", 0.7);
+  } catch { alert("Foto tidak bisa dibaca, coba foto JPG lain."); }
+  tombol.disabled = false;
+};
+document.getElementById("contoh").onclick = async e => {
+  e.target.disabled = true;
+  try { for (const m of CONTOH) await saveMenu(m); } catch (err) { alert(err.message); }
+  e.target.disabled = false;
+};
+form.onsubmit = async e => {
+  e.preventDefault();
+  const f = form.elements, lama = menu.find(m => m.id === f.id.value);
+  try {
+    await saveMenu({
+      id: f.id.value, name: f.nama.value.trim(), price: Math.round(Number(f.harga.value)),
+      category: f.kategori.value.trim(), image: f.foto.value.trim(), available: lama ? lama.available : true
+    });
+    form.reset();
+  } catch (err) { alert(err.message); }
+};
+list.onclick = async e => {
+  const { id, act } = e.target.dataset;
+  const m = menu.find(x => x.id === id);
+  if (!m) return;
+  try {
+    if (act === "stok") await saveMenu({ ...m, available: !m.available });
+    if (act === "hapus" && confirm("Hapus " + m.name + "?")) await deleteMenu(id);
+    if (act === "edit") {
+      const f = form.elements;
+      f.id.value = m.id; f.nama.value = m.name; f.harga.value = m.price; f.kategori.value = m.category; f.foto.value = m.image || "";
+      scrollTo({ top: 0, behavior: "smooth" });
+    }
+  } catch (err) { alert(err.message); }
+};
+requireStaff(() => watchMenu(data => {
+  menu = data.slice().sort((a, b) => a.name.localeCompare(b.name));
+  document.getElementById("contoh").hidden = menu.length > 0;
+  list.innerHTML = menu.map(m => `
+    <div class="card">
+      <b>${esc(m.name)}</b> · ${rupiah(m.price)} · ${esc(m.category)}<br>
+      <button data-id="${esc(m.id)}" data-act="stok" class="alt">${m.available ? "Tandai habis" : "Tersedia lagi"}</button>
+      <button data-id="${esc(m.id)}" data-act="edit">Ubah</button>
+      <button data-id="${esc(m.id)}" data-act="hapus" class="alt">Hapus</button>
+    </div>`).join("") || "Belum ada menu. Tambahkan di form di atas.";
+}));
+}
+
+document.body.prepend(document.getElementById("t-admin").content.cloneNode(true));
+window.Telegram?.WebApp?.ready();
+window.Telegram?.WebApp?.expand();
+admin();
+const tab = nama => {
+  for (const t of ["pesanan", "riwayat", "menu", "atur"]) document.getElementById("tab-" + t).hidden = t !== nama;
+  document.querySelectorAll("nav button").forEach(b => b.className = b.dataset.tab === nama ? "" : "alt");
+  scrollTo(0, 0);
+};
+document.querySelector("nav").onclick = e => e.target.dataset.tab && tab(e.target.dataset.tab);
+document.getElementById("list").addEventListener("click", e => e.target.dataset.act === "edit" && scrollTo(0, 0));
+tab("pesanan");
+</script>
+</body>
+</html>
